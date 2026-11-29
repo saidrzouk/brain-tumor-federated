@@ -13,7 +13,7 @@ if PROJECT_ROOT not in sys.path:
 from data import split_data as sd
 from federated import flower_config
 from federated.client import BrainTumorClient
-from federated.run_simulation import fedavg, get_model_params, set_model_params
+from experiments.run_iid import fedavg, get_model_params, set_model_params
 from federated.server import weighted_average
 
 

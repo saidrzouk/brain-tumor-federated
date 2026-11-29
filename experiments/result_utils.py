@@ -10,7 +10,6 @@ PLOTS_DIR = RESULTS_DIR / "plots"
 
 
 def save_results(split_type, rows):
-    """Write one CSV row per client and round, then refresh all plots."""
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     PLOTS_DIR.mkdir(parents=True, exist_ok=True)
     path = RESULTS_DIR / f"{split_type}_results.csv"
@@ -34,7 +33,6 @@ def _read_csv(name):
 
 
 def generate_plots():
-    """Generate clear, consistently formatted PNG plots from result CSV files."""
     try:
         import matplotlib.pyplot as plt
     except ImportError:
@@ -70,7 +68,6 @@ def generate_plots():
 
     datasets = (("IID", iid), ("Non-IID", noniid))
 
-    # Accuracy is displayed as a percentage so the result is immediately readable.
     plt.figure(figsize=(9, 5.5))
     plotted = False
     for label, rows in datasets:
@@ -88,7 +85,6 @@ def generate_plots():
         plt.legend(title="Data split")
     save_plot("accuracy_per_round.png")
 
-    # Keep the historical comparison filename, but make its meaning explicit.
     plt.figure(figsize=(9, 5.5))
     for label, rows in datasets:
         x, y = by_round(rows, "global_accuracy")
@@ -102,7 +98,6 @@ def generate_plots():
     plt.legend(title="Data split")
     save_plot("iid_vs_noniid.png")
 
-    # Loss complements accuracy and makes convergence problems easier to spot.
     plt.figure(figsize=(9, 5.5))
     for label, rows in datasets:
         x, y = by_round(rows, "global_loss")
