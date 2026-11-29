@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import csv
+import json
 from pathlib import Path
 
 RESULTS_DIR = Path(__file__).resolve().parent / "results"
 PLOTS_DIR = RESULTS_DIR / "plots"
+CENTRALIZED_METRICS = RESULTS_DIR / "centralized_test_metrics.json"
 
 
 def save_results(split_type, rows):
@@ -32,6 +34,12 @@ def _read_csv(name):
         return list(csv.DictReader(file))
 
 
+def _centralized_test_accuracy():
+    if not CENTRALIZED_METRICS.is_file():
+        return None
+    return float(json.loads(CENTRALIZED_METRICS.read_text(encoding="utf-8"))["accuracy"])
+
+
 def generate_plots():
     try:
         import matplotlib.pyplot as plt
@@ -41,7 +49,6 @@ def generate_plots():
 
     iid = _read_csv("iid_results.csv")
     noniid = _read_csv("noniid_results.csv")
-    centralized = _read_csv("centralized_results.csv")
 
     plt.style.use("seaborn-v0_8-whitegrid")
     colors = {"IID": "#2563eb", "Non-IID": "#dc2626", "Centralized": "#16a34a"}
@@ -110,12 +117,17 @@ def generate_plots():
     save_plot("loss_per_round.png")
 
     labels, values = [], []
-    for label, rows in (("IID", iid), ("Non-IID", noniid), ("Centralized", centralized)):
+    for label, rows in (("IID", iid), ("Non-IID", noniid)):
         if rows:
             labels.append(label)
-            values.append(float(
-                rows[-1].get("global_accuracy", rows[-1].get("val_acc", 0.0))
-            ))
+            values.append(float(rows[-1]["global_accuracy"]))
+    centralized_accuracy = _centralized_test_accuracy()
+    if centralized_accuracy is None:
+        print("Centralized test metrics not found; run `python -m model.evaluate` "
+              "to add the centralized bar to federated_vs_centralized.png.")
+    else:
+        labels.append("Centralized")
+        values.append(centralized_accuracy)
     plt.figure(figsize=(8, 5.5))
     if values:
         bars = plt.bar(labels, [value * 100 for value in values],
@@ -123,8 +135,8 @@ def generate_plots():
         for bar, value in zip(bars, values):
             plt.annotate(f"{value * 100:.1f}%", (bar.get_x() + bar.get_width() / 2, value * 100),
                          xytext=(0, 5), textcoords="offset points", ha="center", fontsize=9)
-    plt.ylabel("Final global accuracy (%)")
-    plt.title("Final accuracy: federated versus centralized training")
+    plt.ylabel("Final test accuracy (%)")
+    plt.title("Final test accuracy: federated versus centralized training")
     plt.ylim(0, 100)
     save_plot("federated_vs_centralized.png")
 
