@@ -31,7 +31,6 @@ try the resulting models on your own scans.
 - [Memory requirements](#memory-requirements)
 - [Testing](#testing)
 - [Troubleshooting](#troubleshooting)
-- [Known limitations](#known-limitations)
 - [Acknowledgements](#acknowledgements)
 
 ---
@@ -191,7 +190,7 @@ All experiment scripts run from the project root and write CSV metrics to
 | `python experiments/run_centralized.py` | Trains the centralized baseline (10 epochs by default; `--epochs`, `--batch-size`, `--lr` available) and saves the best checkpoint by validation accuracy. |
 | `python experiments/run_iid.py` | Federated training with an IID partition, simulated sequentially in one process. |
 | `python experiments/run_noniid.py` | Same as above with a non-IID (Dirichlet) partition. |
-| `python experiments/compare_results.py` | Prints a summary of the result CSV files (`--output` saves it as CSV). |
+| `python experiments/compare_results.py` | Prints the final test accuracy and loss of the centralized, IID and non-IID setups (`--output` saves it as CSV). Run `python -m model.evaluate` first for the centralized row. |
 
 The sequential simulations train the clients one after another, so they need far
 less memory than the containerized setup and are the recommended way to run the
@@ -201,7 +200,7 @@ To evaluate the centralized model on the test set (accuracy, loss, macro
 precision / recall / F1, per-class scores and confusion matrix):
 
 ```bash
-python -m model.evaluate --weights model/saved_models/vgg16_centralized.pth
+python -m model.evaluate 
 ```
 
 ### Results
