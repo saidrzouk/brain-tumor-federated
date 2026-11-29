@@ -123,7 +123,7 @@ def run_experiment():
 
     save_results("iid", result_rows)
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
-    model_path = MODEL_DIR / "federated_iid.pth"
+    model_path = MODEL_DIR / "vgg16_iid.pth"
     torch.save(
         {
             "model_state_dict": global_model.state_dict(),
