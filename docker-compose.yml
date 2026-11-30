@@ -51,13 +51,14 @@ services:
       CLIENT_ID: "3"
       SERVER_ADDRESS: server:8080
 
-  # Gradio web app. Needs the app/ folder (app/app.py) and a trained model in
-  # model/saved_models/ (mounted read-only).
   webapp:
     build:
       context: .
       dockerfile: docker/Dockerfile.app
     image: brain-tumor-federated-app
+    environment:
+      GRADIO_SERVER_NAME: 0.0.0.0
+      GRADIO_SERVER_PORT: 7860
     ports:
       - "7860:7860"
     volumes:
