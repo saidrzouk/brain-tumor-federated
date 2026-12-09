@@ -18,6 +18,7 @@ htmlcov/
 
 # Raw data and generated artifacts
 data/raw/*
+data/simulation/*
 !data/raw/*/
 !data/raw/*/.gitkeep
 model/saved_models/*
@@ -27,7 +28,6 @@ experiments/results/*
 !experiments/results/plots/
 experiments/results/plots/*
 !experiments/results/plots/.gitkeep
-report/*.pdf
 *.pth
 *.pt
 *.h5

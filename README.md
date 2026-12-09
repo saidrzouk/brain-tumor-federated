@@ -106,7 +106,14 @@ report/        Final report and presentation
 **Requirements:** Docker Desktop (or Docker Engine with Compose) and enough
 memory, see [Memory requirements](#memory-requirements).
 
-1. **Get the dataset** (once, on your computer). This uses the public
+1. **Clone the repository:**
+
+   ```bash
+   git clone https://github.com/saidrzouk/brain-tumor-federated.git
+   cd brain-tumor-federated
+   ```
+
+2. **Get the dataset** (once, on your computer). This uses the public
    [Brain Tumor MRI Dataset](https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset)
    from Kaggle and arranges it under `data/raw/`:
 
@@ -127,7 +134,7 @@ memory, see [Memory requirements](#memory-requirements).
    └── pituitary/
    ```
 
-2. **Start everything:**
+3. **Start everything:**
 
    ```bash
    docker compose up --build
@@ -139,7 +146,7 @@ memory, see [Memory requirements](#memory-requirements).
    not copied into the images, and hospitals wait for the server to be healthy
    before connecting.
 
-3. **Open the app** at <http://localhost:7860>. It needs trained checkpoints in
+4. **Open the app** at <http://localhost:7860>. It needs trained checkpoints in
    `model/saved_models/`, see [Web app](#web-app).
 
 Useful commands:
