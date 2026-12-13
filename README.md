@@ -1,9 +1,28 @@
-# Brain Tumor Classification with Federated Learning
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark-mode.png">
+  <img src="assets/logo-light-mode.png" alt="NeuroFed" width="360">
+</picture>
+
+# NeuroFed: Federated Brain Tumor MRI Classification
+
+**Hospitals train one model together without sharing their images.**
 
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C?logo=pytorch&logoColor=white)
 ![Flower](https://img.shields.io/badge/Flower-1.x-F2B705)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+
+<img src="assets/app-screenshot.png" alt="NeuroFed web app classifying a brain MRI scan" width="850">
+
+| Centralized | Federated, IID | Federated, non-IID |
+| :---: | :---: | :---: |
+| **95.2%** | **94.2%** | **93.5%** |
+
+Test accuracy on the same 1,440 held-out images.
+
+</div>
 
 A research prototype that classifies brain MRI scans into four classes
 (**glioma**, **meningioma**, **pituitary tumor**, **no tumor**) and studies how
@@ -97,6 +116,7 @@ app/           Gradio web app and prediction logic
 tests/         Unit and integration tests
 docker/        Dockerfiles for the server, clients and web app
 report/        Final report and presentation
+assets/        Logo, screenshot and social preview image
 ```
 
 ---
@@ -212,13 +232,11 @@ python -m model.evaluate
 
 ### Results
 
-Fill in after running the experiments.
-
 | Setup | Test accuracy | Test loss |
-| --- | --- | --- | 
-| Centralized | 0.9521 |  0.1298
-| Federated, IID | 0.9417 | 0.3529 
-| Federated, non-IID | 0.930 | 0.4116 |
+| --- | --- | --- |
+| Centralized | 95.21% | 0.1298 |
+| Federated, IID | 94.17% | 0.3529 |
+| Federated, non-IID | 93.54% | 0.4116 |
 
 ## Web app
 
